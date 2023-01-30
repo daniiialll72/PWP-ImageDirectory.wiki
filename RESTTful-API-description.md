@@ -173,6 +173,6 @@ Example client: One example client that uses the Flickr API is the Flickr app fo
 |:------: |:----------:|:----------------:|
 |Backend-API|Danial Khaledi|1 month| 
 |Backend-API|Mehrdad Kaheh|1 month| 
-|Frontend-Client|Nazanin Nakhae|3 Weeks| 
+|Frontend-Client|Nazanin Ahooie|3 Weeks| 
 |Frontend-Client|Sepehr Samadi|3 weeks| 
 |||| 
