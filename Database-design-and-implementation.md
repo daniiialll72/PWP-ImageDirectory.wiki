@@ -263,8 +263,10 @@ We will user some features such as [Date Times and Zones](https://pymongo.readth
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Research about MINIO|Nazanin Nakhaei Ahooei|7h| 
+|Database Diagram|Nazanin Nakhaei Ahooei|1h| 
+|Research about MongoDB|Sepehr Samadi|3h| 
+|Database Structures|Sepehr Samadi|3h| 
+|Documentation|Mehrdad Kaheh|2h|
+|Implementation|Mehrdad Kaheh|6h|
+|Implementation|Danial Khaledi|6h|
