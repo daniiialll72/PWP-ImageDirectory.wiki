@@ -71,8 +71,24 @@ You can use the table skeleton provided below
 
 For this section you can use a visual tool to generate a diagram. Be sure that the digram contains all the information provided in the models. Some tools you can use include: <a href="https://www.dbdesigner.net/">https://dbdesigner.net/</a>, <a href="https://www.lucidchart.com/pages/tour/ER_diagram_tool">https://www.lucidchart.com/pages/tour/ER_diagram_tool</a>, <a href="https://dbdiffo.com/">https://dbdiffo.com/</a>
 
+---
+
+:pencil2: *The table can have the following structure*
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+||||||| 
+||||||| 
+||||||| 
+
+:pencil2: *Do not forget to include a diagram presenting the relations*
+
+---
+
 </bloquote>
 </details>
+
 
 In this section we will discuss about the database tools, the structure, ORM, and the data we store in each field.
 
@@ -127,21 +143,88 @@ Regarding the three top high priority missions that our application shoul have, 
 * Rich query language: MongoDB supports a rich query language that allows you to query data using complex conditions, perform aggregations, and more.
 
 ### Models and Table
+As we have discussed in the previous sections, the proposed Image Directory application aims to provide users with a platform to upload and share their images with others. The user registration process will require basic information such as names, phone numbers, email addresses, and passwords, along with their interests for viewing other images. Once user registered, they can upload images and tag them. Additionally, the application will leverage AI technology to automatically add tags based on the objects and environment present in the image. The application also has a reporting mechanism for users to report any image that contains inappropriate or offensive content. Lastly, users will have the ability to like and interact with each other's images. Last but not least, an administration layer oversee the proper functioning of the application.
 
----
+Accordingly all the above mentioned models will be presented in json-based architecture in MongoDB.
 
-:pencil2: *The table can have the following structure*
 
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+User model is illustrated in this shape:
+```
+{
+    "_id": ObjectId,
+    "username": String,
+    "email": String,
+    "password": String,
+    "phone": String,
+    "interests": [String],
+    "createdAt": Date,
+    "updatedAt": Date,
+	"isReported"
+}
+```
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+Image model:
+```
+{
+    "_id": ObjectId,
+    "userId": ObjectId,
+    "storageId": String,
+    "tags": [String],
+	"aiTags": [String],
+    "description": String,
+    "likes": [ObjectId],
+    "createdAt": Date,
+    "updatedAt": Date,
+	"comments": {
+		"userId": objectId,
+		"text": [String],
+		"likesUsers": [objectId]
+		"likesCount": Int
+	}
+}
+```
 
----
+Reported images:
+```
+{
+    "_id": ObjectId,
+    "userId": ObjectId,
+    "imageId": ObjectId,
+    "reason": String,
+    "createdAt": Date,
+    "updatedAt": Date
+}
+```
+
+Like model:
+```
+{
+    "_id": ObjectId,
+    "userId": ObjectId,
+    "imageId": ObjectId,
+    "createdAt": Date,
+    "updatedAt": Date
+}
+```
+
+Administrator model:
+```
+{
+    "_id": ObjectId,
+    "username": String,
+    "email": String,
+    "password": String,
+    "phone": String,
+    "createdAt": Date,
+    "updatedAt": Date,
+	"Roles": [String]
+}
+```
+
+### PyMongo ORM
+As connecting directly to a database would come with so many difficulties, we approached this goal with a well-known Object-Relational Mapping (ORM) which is called [PyMongo](https://pymongo.readthedocs.io/en/stable/). It is a popular ORM library for MongoDB in Python. PyMongo is a Python distribution containing tools for working with MongoDB, and is the recommended way to work with MongoDB from Python. It provides a simple interface for interacting with MongoDB, collections, and Python objects.
+
+We will user some features such as [Date Times and Zones](https://pymongo.readthedocs.io/en/stable/examples/datetimes.html) (In order to unify Date Times in the system), [Aggregations](https://pymongo.readthedocs.io/en/stable/examples/aggregation.html) (For advanced queries), and configuring [TLS/SSL Encryption Certificates](https://pymongo.readthedocs.io/en/stable/examples/tls.html).
 
 ## Database implementation
 <details>
