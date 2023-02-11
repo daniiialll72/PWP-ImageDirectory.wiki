@@ -60,7 +60,7 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-The Image Directory app API will provide the necessary functionality for administrators to manage the image database and for users to upload and tag their own images. The API will allow administrators to add images to the database, as well as search for specific images based on their tags and metadata. For users, the API will provide the ability to upload images either through direct upload or file browser. Additionally, users will be able to tag their images to make them easier to find and categorize.
+Image Directory app API will provide the necessary functionality for administrators to manage the image database and for users to upload and tag their own images. The API will allow administrators to add images to the database, as well as search for specific images based on their tags and metadata. For users, the API will provide the ability to upload images either through direct upload or file browser. Additionally, users will be able to tag their images to make them easier to find and categorize.
 
 ---
 
