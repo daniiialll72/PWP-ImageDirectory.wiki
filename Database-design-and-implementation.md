@@ -159,7 +159,7 @@ User model is illustrated in this shape:
     "interests": [String],
     "createdAt": Date,
     "updatedAt": Date,
-	"isReported"
+    "isReported": Bool
 }
 ```
 
@@ -170,17 +170,17 @@ Image model:
     "userId": ObjectId,
     "storageId": String,
     "tags": [String],
-	"aiTags": [String],
+    "aiTags": [String],
     "description": String,
     "likes": [ObjectId],
     "createdAt": Date,
     "updatedAt": Date,
-	"comments": {
-		"userId": objectId,
-		"text": [String],
-		"likesUsers": [objectId]
-		"likesCount": Int
-	}
+    "comments": {
+        "userId": objectId,
+        "text": [String],
+        "likesUsers": [objectId]
+        "likesCount": Int
+    }
 }
 ```
 
@@ -217,7 +217,7 @@ Administrator model:
     "phone": String,
     "createdAt": Date,
     "updatedAt": Date,
-	"Roles": [String]
+    "Roles": [String]
 }
 ```
 
@@ -225,6 +225,47 @@ Administrator model:
 As connecting directly to a database would come with so many difficulties, we approached this goal with a well-known Object-Relational Mapping (ORM) which is called [PyMongo](https://pymongo.readthedocs.io/en/stable/). It is a popular ORM library for MongoDB in Python. PyMongo is a Python distribution containing tools for working with MongoDB, and is the recommended way to work with MongoDB from Python. It provides a simple interface for interacting with MongoDB, collections, and Python objects.
 
 We will user some features such as [Date Times and Zones](https://pymongo.readthedocs.io/en/stable/examples/datetimes.html) (In order to unify Date Times in the system), [Aggregations](https://pymongo.readthedocs.io/en/stable/examples/aggregation.html) (For advanced queries), and configuring [TLS/SSL Encryption Certificates](https://pymongo.readthedocs.io/en/stable/examples/tls.html).
+
+### ER Diagram
+In this part you can see ER Diagram of the proposed method. We, however, should emphasise that this ER diagram might not cover all the aspects of our database model as the data model is in a json-style structure.
+
+![ER Diagram of Image Directory Platform](images/ER-Diagram.png)
+
+### Docker files
+
+As all the applications will be published on stand-alone docker containers, we have used docker compose file to make deployment of all the applications easier. Here is the docker compose file of MINIO and MongoDB:
+
+```
+version: '3.8'
+services:
+  image-directory:
+    build: .
+    ports:
+      - 5000:5000
+
+  mongodb:
+    image: mongo:latest
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+    ports:
+      - 27017:27017
+    volumes:
+      - mongodb_data_container:/data/db
+  
+  minio:
+    image: minio/minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_storage:/data
+    environment:
+      MINIO_ROOT_USER: masoud
+      MINIO_ROOT_PASSWORD: 1234qwerty
+    command: server --console-address ":9001" /data
+
+```
 
 ## Database implementation
 <details>
