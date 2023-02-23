@@ -252,8 +252,7 @@ Constraints:
 - Email: Standard email format
 
 Description:
-
-- Interests: It is an array of predefined interests, and user can specify them in the profile. Example:
+Admin role is capable of viewing the reported images and either accepting them as an abusing image or decline it.
 
 <hr>
 ### PyMongo ORM
