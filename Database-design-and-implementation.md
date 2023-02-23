@@ -1,9 +1,9 @@
 # Important information for Deadline 2
 
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 2** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
+:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 2** _(see course information at [Lovelace](http://lovelace.oulu.fi))_
 
 ---
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
@@ -13,6 +13,7 @@
 In this section students must design and implement the database structure (mainly the data model).
 
 In this section you must implement:
+
 <ul>
 <li>The database table structure.</li>
 <li>The data models (ORM)</li>
@@ -48,6 +49,7 @@ You can get a maximum of 5 points after completing this section. More detailed e
 # Database design and implementation
 
 ## Database design
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -73,160 +75,195 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
+:pencil2: _The table can have the following structure_
 
-|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+|       **Name**        |    **Type**    |       **Restrictions**        |       **Description**        |  **Characteristics**  |       **Links**       |
+| :-------------------: | :------------: | :---------------------------: | :--------------------------: | :-------------------: | :-------------------: |
+| Name of the attribute | Attribute type | Values that the type can take | Description of the attribute | Uniquenes, default... | keys and foreign keys |
+|                       |                |                               |                              |                       |                       |
+|                       |                |                               |                              |                       |                       |
+|                       |                |                               |                              |                       |                       |
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+:pencil2: _Do not forget to include a diagram presenting the relations_
 
 ---
 
 </bloquote>
 </details>
 
-
 In this section we will discuss about the database tools, the structure, ORM, and the data we store in each field.
 
 ### Research about the best solutions
+
 The data that we are getting involved in this project can be separeted to two different types. 1. Image data (byte arrays) 2. Text data (user information, metadata of each image, etc)
 
 Storing images in databases like MySQL and MongoDB can have some disadvantages. Here are a few of them:
 
-* Increased storage overhead: Storing images directly in databases like MySQL or MongoDB can increase the storage overhead, as binary data typically takes up more space than other data types.
+- Increased storage overhead: Storing images directly in databases like MySQL or MongoDB can increase the storage overhead, as binary data typically takes up more space than other data types.
 
-* Performance issues: Querying images stored in databases can be slower than querying other data types, due to the size of the data and the overhead of fetching and processing binary data.
+- Performance issues: Querying images stored in databases can be slower than querying other data types, due to the size of the data and the overhead of fetching and processing binary data.
 
-* Limitations on file size: Databases like MySQL have limits on the maximum size of a single record, which can limit the size of the images that can be stored in the database. MongoDB, on the other hand, has a larger document size limit, but still, storing large images can impact performance and create issues with disk space.
+- Limitations on file size: Databases like MySQL have limits on the maximum size of a single record, which can limit the size of the images that can be stored in the database. MongoDB, on the other hand, has a larger document size limit, but still, storing large images can impact performance and create issues with disk space.
 
-* Complexity: Storing images in databases requires additional code and logic to handle the binary data.
+- Complexity: Storing images in databases requires additional code and logic to handle the binary data.
 
-* Data management: When images are stored in databases, it becomes more difficult to manage the data outside of the database, such as backing up and archiving data, or moving it to different storage locations.
+- Data management: When images are stored in databases, it becomes more difficult to manage the data outside of the database, such as backing up and archiving data, or moving it to different storage locations.
 
 As a result, we have decided to store images in a separate storage solution, which is called [MinIO](https://min.io/).
 
 #### MINIO
+
 [MinIO](https://min.io/) is an open-source object storage server that is designed to be highly scalable and performant. MinIO is designed to be simple to use and highly available, and it supports multi-cloud deployments.
 
 Here are some key features of MinIO:
 
-* Object storage: MinIO stores data as objects, which are essentially files with metadata. Objects can be any type of data, including images, videos, backups, and more.
+- Object storage: MinIO stores data as objects, which are essentially files with metadata. Objects can be any type of data, including images, videos, backups, and more.
 
-* High performance: MinIO is optimized for high performance and is designed to handle large amounts of data with low latency.
+- High performance: MinIO is optimized for high performance and is designed to handle large amounts of data with low latency.
 
-* Scalability: MinIO is designed for horizontal scalability, meaning you can add more storage capacity by adding more servers.
+- Scalability: MinIO is designed for horizontal scalability, meaning you can add more storage capacity by adding more servers.
 
-* High availability: MinIO supports high availability through data replication, so you can ensure that your data is always available, even if one of the servers fails.
+- High availability: MinIO supports high availability through data replication, so you can ensure that your data is always available, even if one of the servers fails.
 
-* Security: MinIO supports encryption and role-based access control, so you can secure your data and control who has access to it.
+- Security: MinIO supports encryption and role-based access control, so you can secure your data and control who has access to it.
 
 #### MongoDB
+
 Regarding the three top high priority missions that our application shoul have, we selected MongoDB to store text-based data. These three high priority missions are:
+
 1. Flexibility in storing document based data
 2. High-performance in data retrieval
 3. Supporting query language and data integration
 
 (MongoDB)[https://www.mongodb.com/] is a popular NoSQL document-oriented database that provides a flexible and scalable database solution. Here are some more details about MongoDB and its features:
 
-* Document-oriented data model: MongoDB stores data in documents, which are like JSON objects, and are stored in collections. This makes it easier to store and query complex data structures.
+- Document-oriented data model: MongoDB stores data in documents, which are like JSON objects, and are stored in collections. This makes it easier to store and query complex data structures.
 
-* Dynamic schema: MongoDB does not enforce a strict schema, which allows for more flexible and dynamic data structures. This means that you can store different types of data in the same collection, and you don't have to define the structure of your data beforehand.
+- Dynamic schema: MongoDB does not enforce a strict schema, which allows for more flexible and dynamic data structures. This means that you can store different types of data in the same collection, and you don't have to define the structure of your data beforehand.
 
-* Scalability: MongoDB is designed for horizontal scalability, which means that you can easily add more servers to increase your database's capacity.
+- Scalability: MongoDB is designed for horizontal scalability, which means that you can easily add more servers to increase your database's capacity.
 
-* High performance: MongoDB uses indexes to improve query performance, and it supports in-memory storage and other performance optimizations.
+- High performance: MongoDB uses indexes to improve query performance, and it supports in-memory storage and other performance optimizations.
 
-* Rich query language: MongoDB supports a rich query language that allows you to query data using complex conditions, perform aggregations, and more.
+- Rich query language: MongoDB supports a rich query language that allows you to query data using complex conditions, perform aggregations, and more.
 
 ### Models and Table
+
 As we have discussed in the previous sections, the proposed Image Directory application aims to provide users with a platform to upload and share their images with others. The user registration process will require basic information such as names, phone numbers, email addresses, and passwords, along with their interests for viewing other images. Once user registered, they can upload images and tag them. Additionally, the application will leverage AI technology to automatically add tags based on the objects and environment present in the image. The application also has a reporting mechanism for users to report any image that contains inappropriate or offensive content. Lastly, users will have the ability to like and interact with each other's images. Last but not least, an administration layer oversee the proper functioning of the application.
 
 Accordingly all the above mentioned models will be presented in json-based architecture in MongoDB.
 
-
 User model is illustrated in this shape:
+
 ```
 {
-    "_id": ObjectId,
-    "username": String,
-    "email": String,
-    "password": String,
-    "phone": String,
-    "interests": [String],
-    "createdAt": Date,
-    "updatedAt": Date,
-    "isReported": Bool
+    "_id": ObjectId, //required
+    "username": String, //required
+    "email": String, //required
+    "password": String, //required
+    "phone": String, //optional
+    "createdAt": Date, //required
+    "updatedAt": Date   //optional
 }
 ```
+
+Constraints:
+
+- Phone: Only digits in format "0121234567", length 10.
+- Email: Standard email format.
+
+<hr>
 
 Image model:
+
 ```
 {
-    "_id": ObjectId,
-    "userId": ObjectId,
-    "storageId": String,
-    "tags": [String],
-    "aiTags": [String],
-    "description": String,
-    "likes": [ObjectId],
-    "createdAt": Date,
-    "updatedAt": Date,
-    "comments": {
-        "userId": objectId,
-        "text": [String],
-        "likesUsers": [objectId]
-        "likesCount": Int
-    }
+    "_id": ObjectId,  //required
+    "userId": ObjectId,  //required
+    "storageId": String,  //required
+    "tags": [String],  //optional
+    "description": String,  //optional
+    "likes": [
+      {
+        "_id": ObjectId,  //required
+        "userId": ObjectId,  //required
+        "createdAt": Date  //required
+      }
+    ], //optional
+    "createdAt": Date,  //required
+    "updatedAt": Date,  //required
+    "comments": [
+      {
+        "_id": ObjectId,  //required
+        "userId": ObjectId,  //required
+        "text": String,  //required
+      }
+    ],  //optional
+    "isAbused": Bool  //required
 }
 ```
+
+Constraints:
+
+- Tags: user shoud choose from a pool (limited options). More than one option can be choosed.
+
+Description:
+
+- isAbused: The image has been reported by other users and accepted as an abusing image by the admin.
+
+<hr>
 
 Reported images:
+
 ```
 {
-    "_id": ObjectId,
-    "userId": ObjectId,
-    "imageId": ObjectId,
-    "reason": String,
-    "createdAt": Date,
-    "updatedAt": Date
+    "_id": ObjectId,  //required
+    "userId": ObjectId,  //required
+    "imageId": ObjectId,  //required
+    "reason": String,  //required
+    "isAccepted": Bool  //required
+    "createdAt": Date  //required
 }
 ```
 
-Like model:
-```
-{
-    "_id": ObjectId,
-    "userId": ObjectId,
-    "imageId": ObjectId,
-    "createdAt": Date,
-    "updatedAt": Date
-}
-```
+Description:
+
+- isAccepted:The reported image has been viewed by the admin and either got accpted or denied as an abusing image.
+
+<hr>
 
 Administrator model:
+
 ```
 {
-    "_id": ObjectId,
-    "username": String,
-    "email": String,
-    "password": String,
-    "phone": String,
-    "createdAt": Date,
-    "updatedAt": Date,
-    "Roles": [String]
+    "_id": ObjectId,  //required
+    "username": String,  //required
+    "email": String,  //required
+    "password": String,  //required
+    "phone": String,  //optional
+    "createdAt": Date,  //required
+    "updatedAt": Date,  //required
 }
 ```
 
+Constraints:
+
+- Phone: Only digits in format "0121234567", length 10.
+- Email: Standard email format
+
+Description:
+
+- Interests: It is an array of predefined interests, and user can specify them in the profile. Example:
+
+<hr>
 ### PyMongo ORM
+
 As connecting directly to a database would come with so many difficulties, we approached this goal with a well-known Object-Relational Mapping (ORM) which is called [PyMongo](https://pymongo.readthedocs.io/en/stable/). It is a popular ORM library for MongoDB in Python. PyMongo is a Python distribution containing tools for working with MongoDB, and is the recommended way to work with MongoDB from Python. It provides a simple interface for interacting with MongoDB, collections, and Python objects.
 
 We will user some features such as [Date Times and Zones](https://pymongo.readthedocs.io/en/stable/examples/datetimes.html) (In order to unify Date Times in the system), [Aggregations](https://pymongo.readthedocs.io/en/stable/examples/aggregation.html) (For advanced queries), and configuring [TLS/SSL Encryption Certificates](https://pymongo.readthedocs.io/en/stable/examples/tls.html).
 
 ### ER Diagram
+
 In this part you can see ER Diagram of the proposed method. We, however, should emphasise that this ER diagram might not cover all the aspects of our database model as the data model is in a json-style structure.
 
 ![ER Diagram of Image Directory Platform](images/ER-Diagram.png)
@@ -252,7 +289,7 @@ services:
       - 27017:27017
     volumes:
       - mongodb_data_container:/data/db
-  
+
   minio:
     image: minio/minio
     ports:
@@ -268,6 +305,7 @@ services:
 ```
 
 ## Database implementation
+
 <details>
 <summary>
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
@@ -297,17 +335,18 @@ services:
 
 ---
 
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
+:pencil2: _You do not need to write anything in this section, just complete the implementation._
 
 ---
 
-## Resources allocation 
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|Research about MINIO|Nazanin Nakhaei Ahooei|7h| 
-|Database Diagram|Nazanin Nakhaei Ahooei|1h| 
-|Research about MongoDB|Sepehr Samadi|3h| 
-|Database Structures|Sepehr Samadi|3h| 
-|Documentation|Mehrdad Kaheh|2h|
-|Implementation|Mehrdad Kaheh|6h|
-|Implementation|Danial Khaledi|6h|
+## Resources allocation
+
+|        **Task**        |      **Student**       | **Estimated time** |
+| :--------------------: | :--------------------: | :----------------: |
+|  Research about MINIO  | Nazanin Nakhaei Ahooei |         7h         |
+|    Database Diagram    | Nazanin Nakhaei Ahooei |         1h         |
+| Research about MongoDB |     Sepehr Samadi      |         3h         |
+|  Database Structures   |     Sepehr Samadi      |         3h         |
+|     Documentation      |     Mehrdad Kaheh      |         2h         |
+|     Implementation     |     Mehrdad Kaheh      |         6h         |
+|     Implementation     |     Danial Khaledi     |         6h         |
