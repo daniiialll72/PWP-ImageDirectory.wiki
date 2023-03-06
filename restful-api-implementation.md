@@ -56,8 +56,10 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+|Users|/api/users/|Managing users of the application|POST, PUT, GET, DELETE|YES|
+|Images|/api/images|Managing users' images|POST, PUT, GET, DELETE|YES|
+|Likes|/api/images/{image}/likes|Managing the likes of an specific image|POST, DELETE|YES|
+|Comments|/api/images/{image}/comments|Managing the comments below each image|POST, DELETE|YES|
 
 ---
 
