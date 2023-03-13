@@ -98,6 +98,8 @@ A list of all resourcess. Each resource should include its URL, a short descript
 ---
 :pencil2: *You do not need to write anything in this section, just complete the implementation.*
 
+To be implemented
+
 ---
 
 ### RESTful API testing
@@ -154,7 +156,13 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+Here's a brief explanation of how our API meets the three REST principles:
+
+1. Addressability: In our API, each resource is identified by a unique URI. The URI allows clients to locate and interact with the resource using the appropriate HTTP method.
+
+2. Uniform interface: Our API follows the uniform interface principle, which means that it uses a standardized set of HTTP methods and response codes to interact with resources. For example, the GET method is used to retrieve a resource, the POST method is used to create a new resource, the PUT method is used to update an existing resource, and the DELETE method is used to remove a resource. Each HTTP method returns a standardized response code (e.g. 200 OK, 201 Created, 404 Not Found, etc.) to indicate the success or failure of the request.
+
+3. Statelessness: Our API is totally stateless and independent to the others, which means that each request contains all the information necessary for the server to fulfill the request. The server does not maintain any state or session information between requests. The server would respond with a list of image that match the query parameters.
 
 ---
 
@@ -183,7 +191,30 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+We used two major converters in this project, which are ImageConverter and UserConverter. Using these two items facilitated the data retrieval procedure in our application and also handles the error much easier.
+
+```
+class ImageConverter(BaseConverter):
+    def to_python(self, id):
+        db_model = models.Image.objects.get(id=id)
+        if db_model is None:
+            raise NotFound
+        return db_model
+        
+    def to_url(self, db_model):
+        return db_model.id
+    
+class UserConverter(BaseConverter):
+    def to_python(self, username):
+        db_model = models.User.objects(username=username).first()
+        if db_model is None:
+            raise NotFound
+        return db_model
+        
+    def to_url(self, db_model):
+        return db_model.username
+
+```
 
 ---
 
@@ -200,7 +231,7 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+As we have used Mongoengine and it coveres the binding errors, we have not used any schema validation.
 
 ---
 
@@ -251,9 +282,10 @@ Explain your authentication scheme here. Describe the authentication requirement
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|API Schemas|Mehrdad Kaheh|10h| 
+|API Implementation|Mehrdad Kaheh|40h| 
+|Front End Application (Parallel)|Sepehr Samadi|30h| 
+|Front End Application (Parallel)|Nazanin Nakhaie Ahooie|30h| 
+|Api Implementation|Danial Khaledi|30h| 
 
 
