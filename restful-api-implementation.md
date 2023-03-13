@@ -56,11 +56,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Users|/api/users/|Managing users of the application|POST, PUT, GET, DELETE|YES|
-|Images|/api/images|Managing users' images|POST, PUT, GET, DELETE|YES|
-|Likes|/api/images/{image}/likes|Managing the likes of an specific image|POST, DELETE|YES|
+|Users|/api/users/|Managing users of the application|POST, GET, DELETE|YES|
+|Images|/api/images/|Managing users' images|POST, PUT, GET, DELETE|YES|
+|Image Likes|/api/images/{image}/likes|Managing the likes of an specific image|POST, DELETE|YES|
 |Comments|/api/images/{image}/comments|Managing the comments below each image|POST, DELETE|YES|
-
+|Reported Image|/api/images/{image}/report|Managing the image reports|POST|YES|
+|Admin|/api/admins/{admin}|Managing the administrators|POST, DELETE|YES|
 ---
 
 ## Basic implementation
@@ -216,7 +217,17 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+According to the documentation in Lovelace, we have used Flask-Caching, which is a simple Flask extension for adding caching support to your Flask applications. It provides a cache object that can be used to store data in memory, on disk, or in a distributed cache such as Redis or Memcached. We aimed to synchronized it with Redis. However, for some technical issues, we could not lunch it yet. As an alternative, we have used SimpleCache which is a built-in option in flask_caching.
+
+The most important part of the application which needs caching was Image GET method. As a result, each image will be cached for 300 seconds.
+
+```
+class ImageItem(Resource):
+    @cache.cached(timeout=300)
+    def get(self, image):
+        print("No cached")
+        return Response(image.to_json(), status=200, headers=dict(request.headers))
+```
 
 ---
 
