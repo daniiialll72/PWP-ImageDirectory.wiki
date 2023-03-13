@@ -61,7 +61,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |Image Likes|/api/images/{image}/likes|Managing the likes of an specific image|POST, DELETE|YES|
 |Comments|/api/images/{image}/comments|Managing the comments below each image|POST, DELETE|YES|
 |Reported Image|/api/images/{image}/report|Managing the image reports|POST|YES|
-|Admin|/api/admins/{admin}|Managing the administrators|POST, DELETE|YES|
+|Admin|/api/admins/{admin}|Managing the administrators|POST, DELETE|NO|
 ---
 
 ## Basic implementation
