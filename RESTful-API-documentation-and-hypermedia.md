@@ -61,7 +61,7 @@ Include a state diagram of your application, with all the application states. Ea
 </details>
 
 ---
-![ER Diagram of Image Directory Platform](images/States.png)
+![State Diagram of Image Directory Platform](images/States.png)
 ---
 
 ## API Documentation
@@ -97,7 +97,7 @@ For all resources you must cover:
 
 
 :pencil2: <em>Put the link to your API documentation here</em>
-
+![The api documentation link](http://localhost:5000/apidocs/)
 
 ---
 
@@ -123,7 +123,9 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Documentation|Mehrdad Kaheh|25h| 
+|Last meeting Review|Mehrdad Kaheh|2h| 
+|Last meeting Review|Nazanin Nakhaie|2h| 
+|Documentation|Nazanin Nakhaie Ahooie|5h| 
+|-|Danial Khaledi|0h| 
+|-|Sepehr Samadi|0h| 
