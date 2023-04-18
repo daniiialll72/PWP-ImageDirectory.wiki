@@ -61,7 +61,7 @@ Include a state diagram of your application, with all the application states. Ea
 </details>
 
 ---
-<img src="images/states.png"></img>
+![ER Diagram of Image Directory Platform](images/States.png)
 ---
 
 ## API Documentation
