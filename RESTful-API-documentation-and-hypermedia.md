@@ -61,9 +61,7 @@ Include a state diagram of your application, with all the application states. Ea
 </details>
 
 ---
-
-:pencil2: *Draw here your state machine diagram*
-<img src="images/state.png"></img>
+<img src="images/states.png"></img>
 ---
 
 ## API Documentation
