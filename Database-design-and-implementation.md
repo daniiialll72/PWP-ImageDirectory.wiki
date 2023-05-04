@@ -348,6 +348,28 @@ volumes:
   cache:
 ```
 
+In the code, on the other hand, we need to connect to our mongodb database and Minio via the following connection strings. We have used the following libraries:
+
+```
+mongoengine==0.27.0
+minio==7.1.13
+```
+
+Here is the connection string of mongodb:
+```
+uri = f'mongodb://{username}:{password}@{server}:27017/{db_name}?authSource=admin&retryWrites=true&w=majority'
+connect(db=db_name, username=username, password=password, host=uri)
+```
+
+And the connection string for Minio:
+```
+minio_client = Minio(
+    "<IP>:<PORT>",
+    access_key=<access_key>,
+    secret_key=<secret_key>
+)
+```
+
 ## Database implementation
 
 <details>
