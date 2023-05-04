@@ -149,71 +149,71 @@ Regarding the three top high priority missions that our application shoul have, 
 
 ### Models and Table
 
-As we have discussed in the previous sections, the proposed Image Directory application aims to provide users with a platform to upload and share their images with others. The user registration process will require basic information such as names, phone numbers, email addresses, and passwords, along with their interests for viewing other images. Once user registered, they can upload images and tag them. Additionally, the application will leverage AI technology to automatically add tags based on the objects and environment present in the image. The application also has a reporting mechanism for users to report any image that contains inappropriate or offensive content. Lastly, users will have the ability to like and interact with each other's images. Last but not least, an administration layer oversee the proper functioning of the application.
+As we have discussed in the previous sections, the proposed Image Directory application aims to provide users with a platform to upload and share their images with others. The user registration process will require basic information such as names, phone numbers, email addresses, and passwords, along with their interests for viewing other images. Once user registered, they can upload images and tag them. Lastly, users will have the ability to like and interact with each other's images. Last but not least, an administration layer oversee the proper functioning of the application (not implemented).
 
 Accordingly all the above mentioned models will be presented in json-based architecture in MongoDB.
 
-User model is illustrated in this shape:
+_In these models, we dont have ID, because pymongoEngine Adds the ID authomatically._
+
+**Username Model:**
+
+This is a class definition for a user in a document-based database. Each user is uniquely identified by their username and email. The username must match a regular expression defined by USERNAME_REGEX. Users also have a first name and a last name, which are required fields with a maximum length of 50 characters each. The gender of the user is an optional field, which can be set to 'male', 'female', or 'others'. Finally, the user has a password hash, which is a required field with a maximum length of 250 characters. The purpose of this class is to store information about a user in a database, such as their name, contact information, and login credentials. User model is illustrated in this shape:
 
 ```
-{
-    "_id": ObjectId, //required
-    "username": String, //required
-    "email": String, //required
-    "password": String, //required
-    "phone": String, //optional
-    "createdAt": Date, //required
-    "updatedAt": Date   //optional
-}
+class User(Document):
+    username = StringField(required=True, unique=True, regex=USERNAME_REGEX)
+    email = EmailField(required=True, unique=True)
+    first_name = StringField(required=True, max_length=50)
+    last_name = StringField(required=True, max_length=50)
+    gender = StringField( choices=['male', 'female', 'others'])
+    password_hash = StringField(required=True, max_length=250)
 ```
-
-Constraints:
-
-- Phone: Only digits in format "0121234567", length 10.
-- Email: Standard email format.
 
 <hr>
 
-Image model:
+**Image Model:**
+
+This is a class definition for an image in a document-based database. Each image has a user_id, which is a reference to the user who uploaded the image. Images can also have a description, which is a string field with a maximum length of 150 characters, and a list of tags. The image file itself is stored as an embedded document in the file_content field. The image can also have a list of likes and comments, which are stored as embedded documents in the likes and comments fields, respectively.
+
+The created_at field is a required DateTimeField that specifies when the image was uploaded, while updated_at is a DateTimeField that specifies the last time the image was updated. Finally, there is a is_abused BooleanField, which indicates whether the image has been reported or flagged for abuse. This field is required and defaults to False.
+
+The purpose of this class is to store information about an image in a database, such as its content, metadata, and associated user information. This information can be used to display the image to users, allow users to interact with the image through likes and comments, and to manage reports of abuse.
 
 ```
-{
-    "_id": ObjectId,  //required
-    "userId": ObjectId,  //required
-    "storageId": String,  //required
-    "tags": [String],  //optional
-    "description": String,  //optional
-    "likes": [
-      {
-        "_id": ObjectId,  //required
-        "userId": ObjectId,  //required
-        "createdAt": Date  //required
-      }
-    ], //optional
-    "createdAt": Date,  //required
-    "updatedAt": Date,  //required
-    "comments": [
-      {
-        "_id": ObjectId,  //required
-        "userId": ObjectId,  //required
-        "text": String,  //required
-      }
-    ],  //optional
-    "isAbused": Bool  //required
-}
+class Image(Document):
+    user_id = ReferenceField(User)
+    description = StringField(max_length=150)
+    tags = ListField(StringField())
+    file_content = EmbeddedDocumentField(FileContent)
+    likes = ListField(EmbeddedDocumentField(Like))
+    comments = ListField(EmbeddedDocumentField(Comment))
+    created_at = DateTimeField(required=True)
+    updated_at = DateTimeField()
+    is_abused = BooleanField(required=True, default=False)
 ```
 
-Constraints:
+Here are the EmbeddedDocuments that we discussed earlier:
 
-- Tags: user shoud choose from a pool (limited options). More than one option can be choosed.
+```
+class Like(EmbeddedDocument):
+    user_id = ReferenceField(User)
+    created = DateTimeField(required=True)
 
-Description:
+class Comment(EmbeddedDocument):
+    id = ObjectIdField(required=True,
+                        default=ObjectId,
+                        primary_key=True)
+    user_id = ReferenceField(User)
+    text = StringField(required=True)
 
-- isAbused: The image has been reported by other users and accepted as an abusing image by the admin.
+class FileContent(EmbeddedDocument):
+    file_name = StringField(required=True)
+    storage_id = StringField(required=True)
+```
 
 <hr>
 
-Reported images:
+**Reported images _(not implemented)_:**
 
 ```
 {
@@ -232,36 +232,39 @@ Description:
 
 <hr>
 
-Administrator model:
+**Administrator model _(not implemented)_:**
+
+This is a class definition for an administrator in a document-based database. Each administrator is uniquely identified by their username and email, where the username must match a regular expression defined by USERNAME_REGEX. Administrators also have a password field, which is required and stores their login credentials.
+
+The created_at field is a required DateTimeField that specifies when the administrator account was created, while updated_at is a DateTimeField that specifies the last time the account was updated.
 
 ```
-{
-    "_id": ObjectId,  //required
-    "username": String,  //required
-    "email": String,  //required
-    "password": String,  //required
-    "phone": String,  //optional
-    "createdAt": Date,  //required
-    "updatedAt": Date,  //required
-}
+class Admin(Document):
+    username = StringField(required=True, unique=True, regex=USERNAME_REGEX)
+    email = EmailField(required=True)
+    password = StringField(required=True)
+    created_at = DateTimeField(required=True)
+    updated_at = DateTimeField()
 ```
 
 Constraints:
 
-- Phone: Only digits in format "0121234567", length 10.
 - Email: Standard email format
 
 Description:
 Admin role is capable of viewing the reported images and either accepting them as an abusing image or decline it.
 
 <hr>
-### PyMongo ORM
 
-As connecting directly to a database would come with so many difficulties, we approached this goal with a well-known Object-Relational Mapping (ORM) which is called [PyMongo](https://pymongo.readthedocs.io/en/stable/). It is a popular ORM library for MongoDB in Python. PyMongo is a Python distribution containing tools for working with MongoDB, and is the recommended way to work with MongoDB from Python. It provides a simple interface for interacting with MongoDB, collections, and Python objects.
+**MongoEngine ORM:**
 
-We will user some features such as [Date Times and Zones](https://pymongo.readthedocs.io/en/stable/examples/datetimes.html) (In order to unify Date Times in the system), [Aggregations](https://pymongo.readthedocs.io/en/stable/examples/aggregation.html) (For advanced queries), and configuring [TLS/SSL Encryption Certificates](https://pymongo.readthedocs.io/en/stable/examples/tls.html).
+As connecting directly to a database would come with so many difficulties, we approached this goal with a well-known Object-Relational Mapping (ORM) which is called [MongoEngine](http://mongoengine.org/). It is a popular ORM library for MongoDB based on PyMongo. it is containing tools for working with MongoDB, and is the recommended way to work with MongoDB from Python. It provides a simple interface for interacting with MongoDB, collections, and Python objects.
 
-### ER Diagram
+We had another option which is Pymongo. This library is also well known among ORM tools. Here are some justifications that we decided to use MongoEngine. It is more user-friendly and easier to work with than PyMongo because it provides a higher level of abstraction. With MongoEngine, developers can define document schema using Python classes, and work with data in a more object-oriented way. PyMongo, on the other hand, provides a lower-level interface, which gives developers more control over how they interact with the database.
+
+Both tools have their own advantages and disadvantages depending on the use case. MongoEngine is better suited for our application that require a higher level of abstraction and want to work with data in a more natural way. PyMongo, on the other hand, is better suited for applications that require lower-level access to the database and want to leverage the full power of MongoDB's features.
+
+**ER Diagram**
 
 In this part you can see ER Diagram of the proposed method. We, however, should emphasise that this ER diagram might not cover all the aspects of our database model as the data model is in a json-style structure.
 
