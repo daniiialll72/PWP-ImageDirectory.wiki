@@ -7,4 +7,6 @@
 * [DL5. API Comsumption (Client + Auxiliary service)](API-consumption)
 * [FINAL. Reflection and evaluation](analysis-and-reflection)
 * [Project Management and Exercises](project_management_and_exercises)
+* [Group Meetings](meetings)
+* [Extra work](extrawork)
 

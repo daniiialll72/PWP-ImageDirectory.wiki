@@ -277,20 +277,51 @@ As all the applications will be published on stand-alone docker containers, we h
 ```
 version: '3.8'
 services:
-  image-directory:
+  api:
     build: .
     ports:
-      - 5000:5000
+     - "5000:5000"
+    restart: unless-stopped
 
-  mongodb:
+  mongo:
     image: mongo:latest
+    container_name: mongo
     environment:
-      MONGO_INITDB_ROOT_USERNAME: root
-      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: 1234qwerty
     ports:
       - 27017:27017
+    networks:
+      - image_directory
     volumes:
-      - mongodb_data_container:/data/db
+      - mongo_data:/data/db
+      - mongo_config:/data/configdb
+    restart: always
+
+  cache:
+    image: redis:latest
+    container_name: cache
+    restart: always
+    ports:
+      - '6379:6379'
+    volumes: 
+      - cache:/data
+
+  mongo-express:
+    image: mongo-express:latest
+    container_name: mongo-express
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: 1234qwerty
+      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_MONGODB_PORT: "27017"
+    ports:
+      - 8081:8081
+    networks:
+      - image_directory
+    depends_on:
+      - mongo
+    restart: always
 
   minio:
     image: minio/minio
@@ -300,10 +331,43 @@ services:
     volumes:
       - minio_storage:/data
     environment:
-      MINIO_ROOT_USER: masoud
+      MINIO_ROOT_USER: admin
       MINIO_ROOT_PASSWORD: 1234qwerty
+    networks:
+      - image_directory
     command: server --console-address ":9001" /data
+    restart: always
 
+networks:
+  image_directory:
+
+volumes:
+  mongo_data:
+  mongo_config:
+  minio_storage:
+  cache:
+```
+
+In the code, on the other hand, we need to connect to our mongodb database and Minio via the following connection strings. We have used the following libraries:
+
+```
+mongoengine==0.27.0
+minio==7.1.13
+```
+
+Here is the connection string of mongodb:
+```
+uri = f'mongodb://{username}:{password}@{server}:27017/{db_name}?authSource=admin&retryWrites=true&w=majority'
+connect(db=db_name, username=username, password=password, host=uri)
+```
+
+And the connection string for Minio:
+```
+minio_client = Minio(
+    "<IP>:<PORT>",
+    access_key=<access_key>,
+    secret_key=<secret_key>
+)
 ```
 
 ## Database implementation
