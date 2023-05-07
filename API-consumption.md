@@ -180,6 +180,22 @@ You must provide a description of the service. You must clarify which are the go
 
 :pencil2: *Write your description here*
 
+The auxiliary service we provided handles the heavy load of loading and uploading images in our application. According to our research, loading images in a single application could be problematic due to the followings:
+
+1. Large image file sizes: If the images being loaded are large in file size, it can slow down the page load time and increase the amount of data being transferred between the server and the client. This can cause delays in loading other content on the page and increase the overall load time.
+
+1. Concurrent requests: When multiple users try to load images at the same time, it can create a heavy load on the server, especially if the server is not properly configured to handle multiple concurrent requests. This can lead to slow page load times and even server crashes.
+
+1. Disk I/O: Loading images requires reading data from the server's disk or another I/O burst process. If the server is hosting a large number of images, this can cause disk I/O bottlenecks and slow down the server's performance.
+
+1. Bandwidth limitations: The amount of bandwidth available to a server can be a limiting factor when loading images. If the server is hosting a large number of images and multiple users are trying to access them simultaneously, it can exceed the available bandwidth and cause slow page load times or even server downtime.
+
+Regarding the above mentioned problems, we have decided to implement another service separately, which can serve the image upload/download processes. On the other hand, this service can fit in the concept of _Separation of Concerns_, since it can act as an intermediatory layer between the main application (Image Directory) and Object Storage service (MINIO). 
+
+When user uploads the photos, the Image Directory service sends the _request.files_ part to the Media Manager service and then, the Media Manager stores the image in MINIO service.
+
+On the other hand, When user wants to get the image from the server, it sends the request to Media Manager, and it is the responsibility of Media Manager to fetch the image and sends it back to the client.
+
 ---
 
 ### Functional requirements
@@ -199,6 +215,8 @@ Provide a diagram that shows how the service communicates with other parts in th
 ---
 
 :pencil2: *Put your diagram here*
+
+![UML diagram of auxiliary service communication with other services](images/auxiliary-diagram.jpeg)
 
 ---
 ## Auxiliary service implementation
