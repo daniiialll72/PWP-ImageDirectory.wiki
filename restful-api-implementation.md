@@ -56,12 +56,14 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Users|/api/users/|Managing users of the application|POST, GET, DELETE|YES|
-|Images|/api/images/|Managing users' images|POST, PUT, GET, DELETE|YES|
-|Image Likes|/api/images/{image}/likes|Managing the likes of an specific image|POST, DELETE|YES|
-|Comments|/api/images/{image}/comments|Managing the comments below each image|POST, DELETE|YES|
-|Reported Image|/api/images/{image}/report|Managing the image reports|POST|YES|
-|Admin|/api/admins/{admin}|Managing the administrators|POST, DELETE|NO|
+|UserCollection|/api/users/|Managing users (Add new user, and get all users)|POST, GET|YES|
+|UserItem|/api/users/<<user:user>>|Get and modify single user|GET, PATCH|YES|
+|ImageCollection|/api/images/|Managing images (Add new image, get all images)|POST, GET|YES|
+|ImageItem|/api/images/<<image:image>>|Get and modify, and delete a single image|GET, PATCH, DELETE|YES|
+|ImageCommentCollection|/api/images/<<image:image>>/comments/|Comments of an image|POST|YES|
+|ImageCommentItem|/api/images/<<image:image>>/comments/<comment_id>/|Delete a comment from image|DELETE|YES|
+|ImageLikeCollection|/api/images/<<image:image>>/likes/|Managing the likes of an image|POST, DELETE|YES|
+|ReportedImageCollection|/api/images/<<image:image>>/report|Report an image|POST|YES|
 ---
 
 ## Basic implementation
@@ -97,8 +99,6 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 ---
 :pencil2: *You do not need to write anything in this section, just complete the implementation.*
-
-To be implemented
 
 ---
 
@@ -158,9 +158,34 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 Here's a brief explanation of how our API meets the three REST principles:
 
-1. Addressability: In our API, each resource is identified by a unique URI. The URI allows clients to locate and interact with the resource using the appropriate HTTP method.
+1. Addressability: In our API, each resource is identified by a unique URI. The URI allows clients to locate and interact with the resource using the appropriate HTTP method. Here is an example of how our api endpoints are easilly addressible: `http://<base-url>/api/images/645747da55444b6c3d3936ee`. As you can see we can get an image via a GET method with having an the _image_id_.
 
-2. Uniform interface: Our API follows the uniform interface principle, which means that it uses a standardized set of HTTP methods and response codes to interact with resources. For example, the GET method is used to retrieve a resource, the POST method is used to create a new resource, the PUT method is used to update an existing resource, and the DELETE method is used to remove a resource. Each HTTP method returns a standardized response code (e.g. 200 OK, 201 Created, 404 Not Found, etc.) to indicate the success or failure of the request.
+2. Uniform interface: Our API follows the uniform interface principle, which means that it uses a standardized set of HTTP methods and response codes to interact with resources. For example, the GET method is used to retrieve a resource, the POST method is used to create a new resource, the PUT method is used to update an existing resource, and the DELETE method is used to remove a resource. Each HTTP method returns a standardized response code (e.g. 200 OK, 201 Created, 404 Not Found, etc.) to indicate the success or failure of the request. We approached to use a unifromed structure for returning the responses. You can see this structure in the following examples. Here is an example of returning data (return the list of users):
+```
+{
+  "data": [
+    {
+      "email": "evan@gmail.com",
+      "first_name": "Mehrdad",
+      "gender": "male",
+      "last_name": "Kaheh",
+      "password_hash": "pbkdf2:sha256:260000$N33Rqt3K6Ha8MTz6$a6c092e00c3da2009649b26d81617e533de24913ebfe3179ac1f4af81e57fd30",
+      "username": "Evan"
+    }
+  ],
+  "error": null,
+  "message": null
+}
+```
+
+Here is an example of returning a message, and the UI can show this message to the user:
+```
+{
+  "data": null,
+  "error": null,
+  "message": "User has been created"
+}
+```
 
 3. Statelessness: Our API is totally stateless and independent to the others, which means that each request contains all the information necessary for the server to fulfill the request. The server does not maintain any state or session information between requests. The server would respond with a list of image that match the query parameters.
 

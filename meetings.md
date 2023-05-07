@@ -2,10 +2,10 @@
 
 ## Meeting 1.
 
-- **DATE** :06.02.2023
+- **DATE** : 06.02.2023
 - **ASSISTANTS:** Ivan
 
-### Minutes
+### Minutes: 35 mins
 
 _Summary of what was discussed during the meeting_
 The main Idea of the project was discussed. whether or not we can use MinIo as our database, some test should be added.
@@ -14,20 +14,18 @@ The main Idea of the project was discussed. whether or not we can use MinIo as o
 
 _List here the actions points discussed with assistants_
 
-- Description should be improved.
-- Need elasticsearch.
-- Need another service to add additional functionallity such as auxiliary service.
-- Open Id authentication like google can be used.
-- Some parts in the description (concept) should be changed, because they are more actions than concepts.
-- Think about what additional APIs need to be used for the application.
-- A link to the flicker API and App repository should be added
+- Description should be improved. _**DONE: We have changed the description of the project according to the latest updates**_
+- Need another service to add additional functionallity such as auxiliary service. _**Done: According to our meeting with Ivan we have added an auxiliary service, which is called Media Manager.**_
+- Some parts in the description (concept) should be changed, because they are more actions than concepts. _**DONE: Add diagram and change the concepts**_
+- Think about what additional APIs need to be used for the application. _**DONE**_
+- A link to the flicker API and App repository should be added _**DONE: Added the urls and api document urls**_
 
 ## Meeting 2.
 
 - **DATE:** 22.02.2023
 - **ASSISTANTS:** Ivan
 
-### Minutes
+### Minutes: 45 mins
 
 _Summary of what was discussed during the meeting_
 We Mainly discussed whether or not we should use MinIo along with Mongo as our database. and also we talked about the architecture of the system.
@@ -36,14 +34,16 @@ We Mainly discussed whether or not we should use MinIo along with Mongo as our d
 
 _List here the actions points discussed with assistants_
 
-- Add Description and meeting notes in the repo
-- Add a readme file in the root of repo (Add instructions, dependency information)-
+- Add Description and meeting notes in the repo _**Done**_
+- Add a readme file in the root of repo (Add instructions, dependency information) _**Done**_
 - Explain the properties in tables which are not convetional, such as tags, reported image - _**Done**_
-- Explain the role of the Admin, aiTags - _**Done**_
-- Where is the valdation takes place? On the business side
-- Mongo should be the REST api and MinIO could be auxillary service
-- Another API should be added between the database and the business model
-- Explain how many instances are there, how they differ and how are they related to eachother
+- Explain the role of the Admin, aiTags - _**We decided not to implement this parts**_
+- Where is the validation takes place? _**Done: On the business side**_
+- Mongo should be the REST api and MinIO could be auxillary service _**Done**_ 
+
+_Issues fixed_:
+- Database Models _**DONE: Add the Models in the code and their relationships**_
+- Readme _**DONE: Add the documentation in README file. We added Dependency Information and Instructions**_
 
 ## Meeting 3.
 
@@ -67,6 +67,13 @@ The meeting was centered around improving the project by providing better docume
 - Check the code with piplint.
 - To edit things related to the image (not image itself), you need to usePatch and not Pull.
 - Edit the location headers and solve the issue with post (it wasnt working during the meeting.)
+
+_Issues fixed:_
+- Wiki Report - Resource Table: We adjusted the resources according to our implementations _**DONE**_
+- Wiki Report - Addressability: We provided an example of addressibility _**DONE**_
+- Wiki Report - Uniform Interface: We provided an example our responses _**DONE**_
+- Basic Implementation - Code Quality: We refined it to >8/10 _**DONE**_
+- Basic Implementation - Documentation: We add the documentation for all of the methods, modules and classes _**DONE**_
 
 ## Meeting 4.
 

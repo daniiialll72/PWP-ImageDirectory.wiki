@@ -60,7 +60,14 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-Image Directory app API will provide the necessary functionality for administrators to manage the image database and for users to upload and tag their own images. The API will allow administrators to add images to the database, as well as search for specific images based on their tags and metadata. For users, the API will provide the ability to upload images either through direct upload or file browser. Additionally, users will be able to tag their images to make them easier to find and categorize.
+Image Directory app API will provide the necessary functionality for users to manage the image database and for them to upload and tag their own images. The API will allow people to add images to the database, as well as search for specific images based on their tags and metadata. For users, the API will provide the ability to upload images either through direct upload or file browser. Additionally, users will be able to tag their images to make them easier to find and categorize.
+
+It also has the following extra functionalities:
+1. Users can edit the images and their tags and descriptions
+1. Users can get all the images via user interface
+1. Users can add or delete the images
+1. Users can add comment to each image
+1. Users can Like each image
 
 ---
 
@@ -89,34 +96,31 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-Image: The main concept of the Image Directory app API is the image. An image represents a visual representation of a real-world object or event.
+Image: The main concept of the Image Directory app API is the image. An image represents the metadata of the image, and some information about the storage.
+
+Image-Storage: This main concepts represents the storage metadata of an image, such as mime type, file name, etc.
 
 User: Users are individuals who have the ability to upload and tag images in the Image Directory app. They are also able to search for images in the database.
 
-Administrator: Administrators are responsible for managing the images in the Image Directory app. They have the ability to add images to the database and perform searches on the images.
+Administrator: Administrators are responsible for managing the images in the Image Directory app. They have the ability to add images to the database and perform searches on the images. (Not implemented)
 
-Image Upload: This concept represents the process by which users can upload images to the Image Directory app. This can be done either through a direct upload or file browser.
+Image Comments: This concept represents the comments which will be added to a single image, they have information about the user itself.
 
-Image Tagging: This concept represents the process by which users can add descriptive tags to their images to make them easier to categorize and find.
-
-Image Search: This concept represents the process by which users and administrators can search for images in the Image Directory app. Searches can be based on the tags and metadata associated with the images.
-
-Authentication: This concept represents the process by which users are authenticated and authorized to access the Image Directory app.
+Image Likes: This concept represents the metadata of the likes of an image. A user can like an image or remove their likes.
 
 Relations:
 
-Image - User: A User can upload and tag Images.
+Image-User: A User can upload and tag Images.
 
-Image - Administrator: An Administrator can add Images to the database and perform searches on the Images.
+Image-Comments-User: And image can have one or multiple comments which are added or modified by another user.
 
-Image Upload - User: Only a User can upload Images to the Image Directory app.
+Image-Like-User: Image can have a number of likes, which are liked by the users.
 
-Image Tagging - User: Only a User can tag Images in the Image Directory app.
+Image-ImageStorage: The metadata information of the image.
 
-Image Search - User, Administrator: Both Users and Administrators can perform searches on the Images in the Image Directory app.
+Here is the diagram of the concepts and relations:
 
-Authentication - User, Administrator: Both Users and Administrators are required to be authenticated and authorized to access the Image Directory app.
-
+![Diagram of the concepts and relations between concepts](images/concepts.jpeg)
 ---
 
 ## API uses
@@ -154,7 +158,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
-Flickr API: The Flickr API resembles the functionality provided by the Image Directory API. The Flickr API provides developers with access to millions of photos and videos from the Flickr community. The API provides functionality for retrieving photos, uploading photos, and searching for photos.
+[Flickr API](https://www.flickr.com/services/api/): The Flickr API resembles the functionality provided by the Image Directory API. The Flickr API provides developers with access to millions of photos and videos from the Flickr community. The API provides functionality for retrieving photos, uploading photos, and searching for photos. Here you can find more information about the [RESTful requests](https://www.flickr.com/services/api/request.rest.html). Moreover, it can covers XML, and SOAP as well.
 
 Functionality provided by Flickr API:
 
