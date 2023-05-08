@@ -241,6 +241,29 @@ class UserConverter(BaseConverter):
 
 ```
 
+The only resource we did not apply converter is the image comments. Although we put effort to make a hierarchical converter, it was not possible to fetch the image in the child CommentConverter. Here is the ideal converter we wanted to implement:
+```
+class CommentConverter(BaseConverter):
+    def to_python(self, image, id):
+        db_model = db.fetch()
+        if db_model is None:
+            raise NotFound
+        return db_model
+        
+    def to_url(self, db_model):
+        return db_model.id
+```
+
+Ideally we aimed to achieve handle this url with converters:
+```
+/api/images/{image:image}/comments/{comment:comment}
+```
+
+Unfortunately, due to some technical issues we mentioned (not loading image in the child converter), we had to convert the above url to the following format, which _comment_id_ is representative for the comment.
+```
+/api/images/{image}/comments/{comment_id}
+```
+
 ---
 
 ### Schema Validation
@@ -284,6 +307,11 @@ class ImageItem(Resource):
         print("No cached")
         return Response(image.to_json(), status=200, headers=dict(request.headers))
 ```
+Although caching can improve performance and reduce I/O delays, it also has some limitations. One of the main disadvantages is that it is not suitable for all resources in our scenarios. We cannot use caching for resources that need to be fetched directly from the database because their latest status is crucial. Here are some resources that we did not cache:
+
+- API Keys: We fetch API keys every time because they may be removed or revoked.
+- Image comments: If we cache user comments, and the user creates a new comment, they must wait to see their new comment.
+- Users: We can cache users, but this requires an advanced caching mechanism with an intermediate layer that synchronizes updated entities and updates the cache accordingly.
 
 ---
 
