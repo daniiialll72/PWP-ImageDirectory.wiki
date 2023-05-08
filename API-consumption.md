@@ -62,7 +62,7 @@ You must provide a description of the application. You must clarify which are th
 
 :pencil2: This ImageDirectory is a web application that allows users to view and manage images from an API. The application was built using Vue 3, a popular JavaScript framework for building user interfaces, and Vuetify, a material design component framework for Vue. Axios, a promise-based HTTP client, was used to handle API requests and responses.
 
-## The application allows users to view images with their respective tags and descriptions from the API. Users can upload new photos to the API and delete existing photos from the API.
+The application allows users to view images with their respective tags and descriptions from the API. Users can upload new photos to the API and delete existing photos from the API.
 
 ### Functional requirements
 
@@ -97,23 +97,18 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 <details>
 <summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
+Here we have our main.js file with 3Components related to the header, body and the upload.
 </summary>
 
 <bloquote>
-Here we have our main.js file with 3Components related to the header, body and the upload.
 
 ## </bloquote>
-
-![ClientSide Frontend](images/frontend-diagram.jpeg)
-
----
 
 </details>
 
 ---
 
-:pencil2: _Add your diagrams here_
+![ClientSide Frontend](images/frontend-diagram.jpeg)
 
 ## Client implementation
 
