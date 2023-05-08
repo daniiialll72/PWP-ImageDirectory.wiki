@@ -1,18 +1,18 @@
 # Important information for Deadline 5
 
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 5** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
+:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 5** _(see course information at [Lovelace](http://lovelace.oulu.fi))_
 
 ---
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
 </summary>
 
 <bloquote>
-In this section your group must design, implement and test a client application that uses the RESTful API implemented by you. If you utilize HTML and JavaScript, it is mandatory that the HTML is contained in static files. It means that your server cannot generate HTML dynamically (using PHP or JSP).  All modifications made to the webpage must be done in the client side using javascript. Of course,  you can use anchors (<a>) to load a new URL. Please, consider  the <a href="http://en.wikipedia.org/wiki/Same_origin_policy">Same Origin Policy"</a>  because it might cause problems to your client implementation. It is recommend to host the files in a local HTTP server and not directly in your file system. We will give you more instructions in Exercise 4. 
+In this section your group must design, implement and test a client application that uses the RESTful API implemented by you. If you utilize HTML and JavaScript, it is mandatory that the HTML is contained in static files. It means that your server cannot generate HTML dynamically (using PHP or JSP).  All modifications made to the webpage must be done in the client side using javascript. Of course,  you can use anchors (<a>) to load a new URL. Please, consider  the <a href="http://en.wikipedia.org/wiki/Same_origin_policy">Same Origin Policy"</a>  because it might cause problems to your client implementation. It is recommend to host the files in a local HTTP server and not directly in your file system. We will give you more instructions in Exercise 4.
 
-In addition, you must include an auxiliary service that interacts with your API (and possibly the client). 
+In addition, you must include an auxiliary service that interacts with your API (and possibly the client).
 
 </strong>
 <h3>CHAPTER GOALS</h3>
@@ -42,9 +42,10 @@ You can get a maximum of 30 points after completing this section. You can check 
 
 # RESTful Client
 
-
 ## Client application description
+
 ### Overview
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -53,22 +54,19 @@ You can get a maximum of 30 points after completing this section. You can check 
 <bloquote>
 You must provide a description of the application. You must clarify which are the goals of the application and why a user would like to use this application. <strong>You must also state what is the functionality provided by the RESTful API used by this application.</strong>
 
-
 </bloquote>
 
 </details>
 
 ---
-:pencil2: *Write here your application description*
 
----
+:pencil2: This ImageDirectory is a web application that allows users to view and manage images from an API. The application was built using Vue 3, a popular JavaScript framework for building user interfaces, and Vuetify, a material design component framework for Vue. Axios, a promise-based HTTP client, was used to handle API requests and responses.
+
+## The application allows users to view images with their respective tags and descriptions from the API. Users can upload new photos to the API and delete existing photos from the API.
 
 ### Functional requirements
 
 <details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
 <bloquote>
 Provide a use case diagram of your application. For each case, specify which is the API resource/s that cover the given functionality
@@ -79,13 +77,13 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
-
-:pencil2: *Draw your diagram here including a discussion of use cases*
+:pencil2: A diagram of the client front page:
+![ClientSide s](images/home.png)
 
 ---
 
-
 ## Client design
+
 ### GUI layout
 
 <details>
@@ -93,17 +91,7 @@ Provide a use case diagram of your application. For each case, specify which is 
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
-<bloquote>
-Draw a diagram of the client layout. Students can use any software they want to do the sketching. For more professional-like design, students can use any wireframing tool available in Internet. Some of them can be found from <a href="http://webdesignledger.com/tools/13-super-useful-ui-wireframe-tools">http://webdesignledger.com/tools/13-super-useful-ui-wireframe-tools</a>. <a href="http://pencil.evolus.vn/Default.html">Pencil </a>is free, open source and easy to use. Other options are Visio and Balsamiq (you need a license). You can also create the UI using a paper and a pencil and scan the resulting drawing.
-</bloquote>
-
 </details>
-
----
-
-:pencil2: *Add your diagrams here*
-
----
 
 ### Screen workflow
 
@@ -113,21 +101,40 @@ Draw a diagram of the client layout. Students can use any software they want to 
 </summary>
 
 <bloquote>
-Draw the screen workflow of your client (which are the possible screens that you can access from one specific screen?)
+Here we have our main.js file with 3Components related to the header, body and the upload.
 
-</bloquote>
+## </bloquote>
+
+![ClientSide Frontend](images/frontend-diagram.jpeg)
+
+---
 
 </details>
 
 ---
 
-:pencil2: *Add your diagrams here*
+:pencil2: _Add your diagrams here_
 
 ## Client implementation
 
 <details>
 <summary>
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
+The user is able to see all the images form the api with the related tags and description:
+
+GET /api/images: Retrieves all images with their respective tags and descriptions from the API
+
+The uesr is able to delete a photo from the API:
+DELETE /api/images/:id: Deletes an existing image from the API.
+
+![ClientSide Frontend](images/3.jpg)
+
+The uesr is able to upload a photo:
+POST /api/images: Uploads a new image to the API.
+![ClientSide Frontend](images/1.jpg)
+
+If the upload form is empty, an error message will popUp:
+![ClientSide Frontend](images/2.jpg)
+
 </summary>
 
 <bloquote>
@@ -154,23 +161,23 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+:pencil2: _Implement your client and include a few screenshots of the final version of the client to show that meets the requirements_
 
 ---
 
-
 # Auxiliary Service
 
-
 ## Service description
+
 ### Overview
+
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
 </summary>
 
 <bloquote>
-You must provide a description of the service. You must clarify which are the goals of the service and how it interacts with your API (and possibly the client). The service can be autonomous entity that does some automated work on the API (data cleaning, calculating composites etc.), or it can be commanded from the client interface to perform heavier tasks that would clog the API server itself (statistics generation, recommendation algorithms etc.). 
+You must provide a description of the service. You must clarify which are the goals of the service and how it interacts with your API (and possibly the client). The service can be autonomous entity that does some automated work on the API (data cleaning, calculating composites etc.), or it can be commanded from the client interface to perform heavier tasks that would clog the API server itself (statistics generation, recommendation algorithms etc.).
 
 </bloquote>
 
@@ -178,7 +185,7 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: *Write your description here*
+:pencil2: _Write your description here_
 
 The auxiliary service we provided handles the heavy load of loading and uploading images in our application. According to our research, loading images in a single application could be problematic due to the followings:
 
@@ -190,7 +197,7 @@ The auxiliary service we provided handles the heavy load of loading and uploadin
 
 1. Bandwidth limitations: The amount of bandwidth available to a server can be a limiting factor when loading images. If the server is hosting a large number of images and multiple users are trying to access them simultaneously, it can exceed the available bandwidth and cause slow page load times or even server downtime.
 
-Regarding the above mentioned problems, we have decided to implement another service separately, which can serve the image upload/download processes. On the other hand, this service can fit in the concept of _Separation of Concerns_, since it can act as an intermediatory layer between the main application (Image Directory) and Object Storage service (MINIO). 
+Regarding the above mentioned problems, we have decided to implement another service separately, which can serve the image upload/download processes. On the other hand, this service can fit in the concept of _Separation of Concerns_, since it can act as an intermediatory layer between the main application (Image Directory) and Object Storage service (MINIO).
 
 When user uploads the photos, the Image Directory service sends the _request.files_ part to the Media Manager service and then, the Media Manager stores the image in MINIO service.
 
@@ -214,11 +221,12 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+:pencil2: _Put your diagram here_
 
 ![UML diagram of auxiliary service communication with other services](images/auxiliary-diagram.jpeg)
 
 ---
+
 ## Auxiliary service implementation
 
 <details>
@@ -250,15 +258,16 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Do not need to write anything here. Implement your service*
+:pencil2: _Do not need to write anything here. Implement your service_
 
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+
+| **Task** | **Student** | **Estimated time** |
+| :------: | :---------: | :----------------: |
+|          |             |                    |
+|          |             |                    |
+|          |             |                    |
+|          |             |                    |
+|          |             |                    |
