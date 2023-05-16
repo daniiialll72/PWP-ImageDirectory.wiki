@@ -75,8 +75,8 @@ _Issues fixed:_
 - Basic Implementation - Code Quality: We refined it to >8/10 _**DONE**_
 - Basic Implementation - Documentation: We add the documentation for all of the methods, modules and classes _**DONE**_
 - Extras - URL Converters: Explain why there are resources without converter, or implement the converters. _**DONE**_
-- Extras - Catching: We have added the justification why we did not use caching in other resources. _**DONE***_
-- Extras - Authentication: We have added the api key generator and validated the user with api key _**DONE***_
+- Extras - Catching: We have added the justification why we did not use caching in other resources. _**DONE**_
+- Extras - Authentication: We have added the api key generator and validated the user with api key _**DONE**_
 
 ## Meeting 4.
 
