@@ -411,8 +411,8 @@ minio_client = Minio(
 | :--------------------: | :--------------------: | :----------------: |
 |  Research about MINIO  | Nazanin Nakhaei Ahooei |         7h         |
 |    Database Diagram    | Nazanin Nakhaei Ahooei |         1h         |
-| Research about MongoDB |     Sepehr Samadi      |         3h         |
-|  Database Structures   |     Sepehr Samadi      |         3h         |
+| Research about MongoDB |     Sepehr Samadi      |         1h         |
+|  Database Structures   |     Sepehr Samadi      |         1h         |
 |     Documentation      |     Mehrdad Kaheh      |         2h         |
-|     Implementation     |     Mehrdad Kaheh      |         6h         |
-|     Implementation     |     Danial Khaledi     |         6h         |
+|     Implementation     |     Mehrdad Kaheh      |         8h         |
+|     Implementation     |     Danial Khaledi     |         3h         |

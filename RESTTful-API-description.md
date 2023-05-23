@@ -175,8 +175,7 @@ Example client: One example client that uses the Flickr API is the Flickr app fo
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Backend-API|Danial Khaledi|1 month| 
-|Backend-API|Mehrdad Kaheh|1 month| 
-|Frontend-Client|Nazanin Ahooie|3 Weeks| 
-|Frontend-Client|Sepehr Samadi|3 weeks| 
-|||| 
+|Research and Documentation|Danial Khaledi|4h| 
+|Infrastructure Research|Mehrdad Kaheh|3h| 
+|Frontend Research|Nazanin Ahooie|4h| 
+|Frontend Research|Sepehr Samadi|3h| 

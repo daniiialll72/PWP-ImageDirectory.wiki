@@ -98,7 +98,7 @@ For all resources you must cover:
 
 :pencil2: <em>Put the link to your API documentation here</em>
 
-http://localhost:5000/apidocs/
+http://86.50.229.208:5000/apidocs/
 
 ---
 
@@ -124,9 +124,10 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Documentation|Mehrdad Kaheh|25h| 
+|Documentation|Nazanin  Nakhaei|10h| 
+|Documentation|Mehrdad Kaheh|10h| 
 |Last meeting Review|Mehrdad Kaheh|2h| 
 |Last meeting Review|Nazanin Nakhaie|2h| 
 |Documentation|Nazanin Nakhaie Ahooie|5h| 
-|-|Danial Khaledi|0h| 
-|-|Sepehr Samadi|0h| 
+|Test Cases|Danial Khaledi|8h| 
+|Front End|Sepehr Samadi|4h| 

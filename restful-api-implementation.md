@@ -139,6 +139,10 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
 
+We have found functional tests to be immensely valuable in identifying and resolving several critical errors. These tests have helped us ensure the functionality and reliability of the implemented system.
+
+One of the main errors that we encountered and successfully resolved through functional tests was related to data validation. By simulating various scenarios and inputs, the tests exposed instances where the system failed to properly validate user input, leading to potential data corruption or incorrect results. Another significant error that the functional tests helped us uncover was related to compatibility and integration issues. As the implementation involved multiple components and dependencies, it was crucial to ensure their seamless interaction. Last but not least, it made the implementation further easier because we could run the tests and make sure that further implementation does not affect any other parts of the system.
+
 ---
 
 ## REST conformance
@@ -200,6 +204,12 @@ Here is an example of returning a message, and the UI can show this message to t
 <bloquote>
 This section lists the additional features that will be graded as part of the API but are not required. In addition to implementing the feature you are also asked to write a short description for each.
 </bloquote>
+
+We have successfully implemented a file management system, which was not specifically addressed in our course curriculum. During the development process, we recognized the importance of effectively managing unstructured data, such as files. To address this requirement, we incorporated MINIO, a powerful tool designed specifically for handling unstructured data storage.
+
+By using **MINIO**, we were able to establish a reliable and efficient file management solution within our system. This tool offers a range of features and functionalities tailored to managing files, ensuring their availability, accessibility, and security.
+
+In addition to the file management system, we took extra measures to optimize the deployment and scalability of our modules on the CSC infrastructure. **Dockerization** played a pivotal role in achieving this objective. By containerizing each module of our system, we ensured that they are isolated, portable, and easily deployable across various environments.
 
 </details>
 
@@ -330,15 +340,48 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 :pencil2: *Write your text here*
 
+For the authentication we have used the course materials, which explained thoroughly on Lovelace. Here is the key in models:
+
+```
+class ApiKey(Document):
+    @staticmethod
+    def key_hash(key):
+        return hashlib.sha256(key.encode()).digest()
+```
+
+Respectively, we have to define a decorator in utils:
+
+```
+def require_key(func):
+    def wrapper(*args, **kwargs):
+        if request.headers.get("Api-Key") is None:
+            raise Forbidden
+        key_hash = models.ApiKey.key_hash(request.headers.get("Api-Key").strip()).hex()
+        print(key_hash)
+        db_key = models.ApiKey.objects(key=key_hash).first()
+        if db_key is None:
+            raise Forbidden
+        print(db_key.key)
+        if secrets.compare_digest(key_hash, db_key.key):
+            return func(*args, **kwargs)
+        raise Forbidden
+    return wrapper
+
+```
+
+And finally by putting `@utils.require_key` before each method, we can protect it from anonymos calls. In this case there is just one problem that we could not solve. When we use decorator, the method dissapear from flasgger. We have investigated a great deal of time, but we could not fine any solution in this regard.
+
 ---
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |API Schemas|Mehrdad Kaheh|10h| 
-|API Implementation|Mehrdad Kaheh|40h| 
+|API Implementation|Mehrdad Kaheh|20h| 
 |Front End Application (Parallel)|Sepehr Samadi|30h| 
 |Front End Application (Parallel)|Nazanin Nakhaie Ahooie|30h| 
-|Api Implementation|Danial Khaledi|30h| 
+|Test Cases|Danial Khaledi|20h| 
+|Test Cases|Mehrdad Kaheh|20h| 
+|Authentication|Mehrdad Kaheh|5h| 
 
 

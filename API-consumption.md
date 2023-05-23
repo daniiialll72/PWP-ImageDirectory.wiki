@@ -259,10 +259,11 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ## Resources allocation
 
-| **Task** | **Student** | **Estimated time** |
-| :------: | :---------: | :----------------: |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
-|          |             |                    |
+|**Task** | **Student**|**Estimated time**|
+|:------: |:----------:|:----------------:|
+|Front End|Nazanin Nakhaei|20h| 
+|Auxiliary Service|Mehrdad Kaheh|15h| 
+|Last meeting Review|Nazanin Nakhaei|2h| 
+|Dockerizing|Danial Khaledi|10h| 
+|Test Cases|Danial Khaledi|2h| 
+|Front End|Sepehr Samadi|4h| 

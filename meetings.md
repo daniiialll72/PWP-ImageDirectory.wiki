@@ -56,17 +56,19 @@ The meeting was centered around improving the project by providing better docume
 
 ### Action points
 
+- Add reflection about test case implementation _**Done**_ 
+- Add extra part (Media management with MINIO) _**Done**_
 - Provide examples in the documentation. _**Done**_
-- Discuss why you are using Redis Cache.
-- Explain why you catch only two resourcces and not the others.
-- Explain why there are resources without converters.
+- Discuss why you are using Redis Cache. _Ignored: We have not used Redis Cache_
+- Explain why you catch only two resourcces and not the others. _**Done**_
+- Explain why there are resources without converters. _**Done**_
 - Add Comments to your code specially in the utils. _**Done**_
-- Add some Links on how to set Up.
-- Discuss how to populate the database, how to fill daata with the database and how to test.
+- Add some Links on how to set Up. _**Done**_
+- Discuss how to populate the database, how to fill daata with the database and how to test. _**Done**_
 - Develope the test cases for future. _**Done**_
-- Check the code with piplint.
-- To edit things related to the image (not image itself), you need to usePatch and not Pull.
-- Edit the location headers and solve the issue with post (it wasnt working during the meeting.)
+- Check the code with **Pylint**. _**Done: Reached plus 8 score in Pylint**_
+- To edit things related to the image (not image itself), you need to usePatch and not Pull. _**Done**_
+- Edit the location headers and solve the issue with post (it wasnt working during the meeting.) _**Done**_
 
 _Issues fixed:_
 - Wiki Report - Resource Table: We adjusted the resources according to our implementations _**DONE**_
