@@ -91,13 +91,11 @@ _Summary of what was discussed during the meeting_
 
 ### Action points
 
-- You have bad request, consider different status
-- No need for reported image, remove it
-- Add the error message when the image is not found.
-- How can you read image comment.
-- Use patch for remove image collection
-- Add another patch, because you need to repeat the method. you can convert the delete method for comment in patch.
-- Move the schema
+- You have bad request, consider different status _**DONE: added error message**_
+- No need for reported image, remove it_**DONE**_
+- Add the error message when the image is not found._**Adding 404 error**_
+- Use patch for remove image collection _**DONE: Added another /user/patch, now we have two patch requests**_
+- Add another patch, because you need to repeat the method _**DONE**_
 - your Apis should use Hypermedia, depending on what you do.
 
 ## Midterm meeting
